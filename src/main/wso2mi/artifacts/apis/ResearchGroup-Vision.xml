@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<api context="/research-groups/v1/vision" name="ResearchGroup-Vision" xmlns="http://ws.apache.org/ns/synapse">
+    <resource methods="GET" uri-template="/">
+        <inSequence>
+            <call description="get computer vision basic details">
+                <endpoint key="rg-vision-details"/>
+            </call>
+            <datamapper config="resources:datamapper/rg-vision-basic-details-mapper/rg-vision-basic-details-mapper.dmc" inputSchema="resources:datamapper/rg-vision-basic-details-mapper/rg-vision-basic-details-mapper_inputSchema.json" outputSchema="resources:datamapper/rg-vision-basic-details-mapper/rg-vision-basic-details-mapper_outputSchema.json" description="map rg-vision basic details"/>
+            <log category="INFO" logMessageID="true" logFullPayload="true">
+                <message>rg-vision basic details fetched and mapped</message>
+            </log>
+            <respond description="respond basic rg-vision details"/>
+        </inSequence>
+        <faultSequence>
+        </faultSequence>
+    </resource>
+    <resource methods="GET" uri-template="/publications">
+        <inSequence>
+            <call description="get computer vision publications listed by research group">
+                <endpoint key="publications-listed-by-research-group"/>
+            </call>
+            <datamapper config="resources:datamapper/rg-vision-publications-mapper/rg-vision-publications-mapper.dmc" inputSchema="resources:datamapper/rg-vision-publications-mapper/rg-vision-publications-mapper_inputSchema.json" outputSchema="resources:datamapper/rg-vision-publications-mapper/rg-vision-publications-mapper_outputSchema.json" description="filter &amp; map computer vision publications "/>
+            <log category="INFO" logMessageID="true" logFullPayload="false">
+                <message>computer vision publication filtered</message>
+            </log>
+            <respond description="response-computer-vision publications list"/>
+        </inSequence>
+        <faultSequence>
+        </faultSequence>
+    </resource>
+</api>
