@@ -50,6 +50,26 @@ curl http://localhost:8290/research-groups/v1/vision/
 curl http://localhost:8290/research-groups/v1/vision/publications
 ```
 
+## Docker quick start
+
+Run with Docker:
+
+```
+docker run --rm -p 8290:8290 -p 8253:8253 yohansenanayake/ce-pdn-esb-v1:1.0.0
+```
+
+Run with Docker Compose:
+
+```
+docker compose up
+```
+
+Then try:
+
+```
+curl http://localhost:8290/research-groups/v1/vision/
+```
+
 ## Status
 
 - Scaffolded using WSO2 Integrator: MI for VS Code

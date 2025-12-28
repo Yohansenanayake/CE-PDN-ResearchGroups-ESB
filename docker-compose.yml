@@ -1,0 +1,8 @@
+﻿version: "3.8"
+
+services:
+  esb:
+    image: yohansenanayake/ce-pdn-esb-v1:1.0.0
+    ports:
+      - "8290:8290"
+      - "8253:8253"
